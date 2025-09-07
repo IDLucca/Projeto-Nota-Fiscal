@@ -73,3 +73,9 @@ ssl/
 
 # Docker
 .dockerignore
+
+# Installers
+*.exe
+*.msi
+*.dmg
+*.pkg
