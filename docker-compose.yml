@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  sistema-nota-fiscal:
+    build: .
+    container_name: sistema-nota-fiscal-melhorado
+    volumes:
+      - ./dados_sistema.json:/app/dados_sistema.json
+      - ./pdfs:/app/pdfs
+      - ./xmls:/app/xmls
+    environment:
+      - DISPLAY=:99
+      - PYTHONUNBUFFERED=1
+    networks:
+      - sistema-network
+    restart: unless-stopped
+    # Para sistemas Linux/Mac, descomente a linha abaixo
+    # network_mode: host
+    
+  # Serviço opcional para interface web futura
+  nginx:
+    image: nginx:alpine
+    container_name: sistema-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./pdfs:/usr/share/nginx/html/pdfs
+      - ./xmls:/usr/share/nginx/html/xmls
+    depends_on:
+      - sistema-nota-fiscal
+    networks:
+      - sistema-network
+    restart: unless-stopped
+    profiles:
+      - web
+
+networks:
+  sistema-network:
+    driver: bridge
+
+volumes:
+  dados_sistema:
+  pdfs:
+  xmls:

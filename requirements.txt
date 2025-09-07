@@ -1,0 +1,27 @@
+# Sistema de Nota Fiscal Melhorado - Dependências
+# Geração de PDFs
+reportlab
+
+# Manipulação de imagens
+Pillow
+
+# Geração de códigos QR
+qrcode
+
+# Criptografia
+cryptography
+
+# Utilitários
+python-dateutil
+
+# Validação de CNPJ
+cnpj-cpf-validator
+
+# Formatação de números
+babel
+
+# Manipulação de XML
+lxml
+
+# Utilitários de sistema
+psutil
